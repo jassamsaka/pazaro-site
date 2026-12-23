@@ -860,6 +860,24 @@ details.grp:has(#missGrup){display:none}
 #ozet .story{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -20px 14px 0;padding:0 20px 0 0;cursor:grab}
 #ozet .story>.stc{flex:0 0 64px;scroll-snap-align:start}
 @media(min-width:700px){#ozet .story{margin-right:0;padding-right:0}}
+/* Bu hafta sekmeleri ve sade ürün ızgarası (2026-12-23). */
+.sekmeler{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 12px 0;padding:2px 20px 2px 0}
+.sekmeler::-webkit-scrollbar{display:none}
+.sekmeler button{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.sekmeler button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(min-width:700px){.sekmeler{margin-right:0;padding-right:0}}
+#ozet #now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+@media(min-width:700px){#ozet #now{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#ozet #now .card{border:0;background:none;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}
+#ozet #now .card .ph{position:relative;width:100%;aspect-ratio:4/5;height:auto;max-height:none;border-radius:14px;overflow:hidden;margin:0}
+#ozet #now .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ozet #now .card .tx{padding:0;gap:0;display:block}
+#ozet #now .card .tx b{display:block;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ozet #now .card .tx small{display:block;font-size:12px;line-height:1.2;margin-top:2px}
+#ozet #now .card .cubuk,#ozet #now .card .cb,#ozet #now .card .tx small::before{display:none}
+#ozet #now .card .tx small{padding:0;background:none;border:0;text-indent:0}
+#ozet #now .card .add{position:absolute;top:6px;right:6px;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;font-size:18px;line-height:1;overflow:hidden;white-space:nowrap;z-index:2}
+#ozet #now .card .add.on{font-size:0}#ozet #now .card .add.on::before{content:"✓";font-size:16px}
 </style>
 </head>
 <body>
@@ -875,6 +893,7 @@ details.grp:has(#missGrup){display:none}
 <section id="ozet" class="sayfa"><div class="wrap">
 <nav class="story" id="story" aria-label="Günün paylaşımları"></nav>
 <h1 id="ttl" class="gz">Bu hafta ne alınır?</h1>
+<nav class="sekmeler" id="cats" aria-label="Ürün grubu"></nav>
 <div class="vitrin" id="vitrin" aria-label="Şu an sezonunda"></div><div class="vnok" id="vnok" role="group" aria-label="Vitrin kartları"></div>
 <div class="sub bol son" style="justify-content:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/></svg><h3>Gitmeden alın</h3></div>
 <details class="grp"><summary>Grupları seç</summary><div class="chips" id="missGrup"></div></details>
@@ -886,10 +905,8 @@ details.grp:has(#missGrup){display:none}
 <div class="grid" id="peakRest"></div>
 <div id="peakMore"></div>
 <details class="grp"><summary>Grupları seç</summary><div class="chips" id="tamGrup"></div></details>
-<div class="sub"><h3>Şimdi zamanı</h3><span class="mut">Ne yapmak istersiniz?</span></div>
-<div class="zaman" id="zaman"></div>
+<div id="zaman" hidden></div>
 <div class="sub"><h3>Bu hafta tezgâhta</h3></div>
-<div class="tools"><div class="chips" id="cats"></div></div>
 <div class="grid kisa" id="now"></div>
 <button class="btn s more" id="nowMore">Hepsini göster</button>
 </div></section>
@@ -23807,6 +23824,9 @@ const status=i=>{if(allY(i))return ['Bütün yıl',''];const d=dl(i);if(d>=0&&d<
 const vSort=i=>{const cov=[...Array(366)].map((_,x)=>x>0&&i.v.some(v=>inR(v.R,x)));let best=0,ref=1,run=0;for(let k=1;k<=730;k++){const x=(k-1)%365+1;if(!cov[x]){run++;if(run>best){best=run;ref=x%365+1}}else run=0}return [...i.v].sort((a,b)=>(a.R[0][0]-ref+365)%365-(b.R[0][0]-ref+365)%365)};
 const rTxt=R=>R.map(([s,e])=>fmt(s)+' – '+fmt(e)).join(', ');
 const SRCN={b:'Tarla ve bahçe',s:'Sera',d:'Deniz',c:'Çiftlik',t:'Göl ve baraj',y:'Doğadan toplanır',i:'İthal de gelir',g:'Yöresel ürün'};
+// Bu hafta sekmeleri: yalnız sezonu olan gruplar.
+const SEKME=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['balik','Balık'],['mantar','Mantar'],['cicek','Çiçek']];
+const grupOk=i=>cat==='all'||i.c===cat;
 const CATS=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['mantar','Mantar'],['balik','Balık'],['cicek','Çiçek'],['bakliyat','Bakliyat'],['kuru','Kuru yemiş']];
 // Tarifler data/tarifler.json, mutfak bilgileri data/mutfak.json'dan gelir.
 const PANTRY=DB.mutfak.evde;
@@ -24035,21 +24055,21 @@ function drawTop(){
   const grupDugme=liste=>CATS.filter(([k])=>liste.some(i=>i.c===k)).map(([k,v])=>{const on=!kapali.has(k);return `<button class="chip${on?' on':''}" data-tgrup="${k}" aria-pressed="${on}">${on?'✓ ':''}${ik(SIMGE[k],v)}${v}</button>`}).join('');
   const miss=items.flatMap(i=>i.v&&!allY(i)?i.v:[i]).map(x=>({x,d:dl(x)})).filter(o=>o.d>=0&&o.d<=28&&!gizliMi((o.x.p||o.x).n)).sort((a,b)=>cicekSona(a.x.p||a.x,b.x.p||b.x)||sira(a)-sira(b)||a.d-b.d||abc(a.x,b.x));
   const seen=new Set(),bitecek=miss.filter(({x})=>{const k=(x.p||x).n;if(seen.has(k))return false;seen.add(k);return true});
-  const son=bitecek.filter(({x})=>!kapali.has((x.p||x).c));
+  const son=bitecek.filter(({x})=>!kapali.has((x.p||x).c)&&grupOk(x.p||x));
   $('missGrup').innerHTML=grupDugme(bitecek.map(({x})=>x.p||x));
   $('miss').innerHTML=(missAll?son:son.slice(0,10)).map(sonHalka).join('')||`<p class="empty">${bitecek.length?'Bütün gruplar kapalı. Görmek istediğinize dokunun.':'Önümüzdeki 4 haftada sezonu biten bir şey yok.'}</p>`;
   $('missMore').innerHTML=son.length>10?`<button class="btn s more" data-son="1" aria-expanded="${missAll}">${missAll?'Daha az göster':`Tümünü göster (${son.length})`}</button>`:'';
-  const yeni=items.filter(i=>inS(i)&&i.c!=='cicek'&&!allY(i)&&ds(i)<=60&&!gizliMi(i.n)&&!kapali.has(i.c)).sort((a,b)=>begenili(b.n)-begenili(a.n)||ds(a)-ds(b)).slice(0,5);
+  const yeni=items.filter(i=>inS(i)&&i.c!=='cicek'&&!allY(i)&&ds(i)<=60&&!gizliMi(i.n)&&!kapali.has(i.c)&&grupOk(i)).sort((a,b)=>begenili(b.n)-begenili(a.n)||ds(a)-ds(b)).slice(0,8);
   $('yeniB').hidden=!yeni.length;
   $('yeni').innerHTML=yeni.map(i=>urunHalka(i,1,'#16c23a','yeni geldi')).join('');
   // Grup düğmeleri: hepsi seçili gelir, dokunulan grup çıkar. Profilde kapalı olan grup (ör. vegan için balık) "items"te zaten yoktur.
   const tam=items.filter(i=>isPeak(i)&&!gizliMi(i.n));
   $('tamGrup').innerHTML=grupDugme(tam);
-  const peak=tam.filter(i=>!kapali.has(i.c)).sort((a,b)=>cicekSona(a,b)||begenBas.has(b.n)-begenBas.has(a.n)||sLen(a)-sLen(b)||sPos(b)-sPos(a)||abc(a,b));
+  const peak=tam.filter(i=>!kapali.has(i.c)&&grupOk(i)).sort((a,b)=>cicekSona(a,b)||begenBas.has(b.n)-begenBas.has(a.n)||sLen(a)-sLen(b)||sPos(b)-sPos(a)||abc(a,b));
   destKur('peak',peak,selD+'|'+[...kapali],{bos:tam.length?'Bütün gruplar kapalı. Görmek istediğinize dokunun.':'Bu hafta tam zirvede olan ürün yok.'});
   const kalan=peak;
   // Vitrin: tam sezonundaki ürünler, pazarda en çok alınanlar önde; kendiliğinden kayar.
-  const vit=peak.filter(i=>i.c!=='cicek').sort((a,b)=>{const x=YAYGIN.indexOf(a.n),y=YAYGIN.indexOf(b.n);return (x<0?999:x)-(y<0?999:y)}).slice(0,6);
+  const vit=peak.filter(i=>cat==='cicek'||i.c!=='cicek').sort((a,b)=>{const x=YAYGIN.indexOf(a.n),y=YAYGIN.indexOf(b.n);return (x<0?999:x)-(y<0?999:y)}).slice(0,6);
   $('vitrin').innerHTML=vit.map(i=>`<button type="button" class="vk" data-n="${esc(i.n)}" aria-label="${esc(i.n)}, ${esc(bitisYazi(i))}">${pic(i,'')}<span class="vy"><span class="vt">${dl(i)>56?'Tam sezonunda':esc(bitisYazi(i))}</span><b>${esc(i.n)}</b></span></button>`).join('');
   $('vitrin').hidden=$('vnok').hidden=!vit.length;
   $('vnok').innerHTML=vit.map((i,k)=>`<button type="button" class="${k?'':'on'}" aria-label="${esc(i.n)} kartına git"${k?'':' aria-current="true"'}></button>`).join('');
@@ -24065,7 +24085,7 @@ function drawTop(){
 }
 const nowMore=()=>{const k=$('now').classList.contains('kisa'),n=$('now').querySelectorAll('.card').length;$('nowMore').hidden=n<13;$('nowMore').textContent=k?`Hepsini göster (${n})`:'Daha az göster'};
 function drawNow(){
-  $('cats').innerHTML=CATS.map(([k,v])=>`<button class="chip${cat===k?' on':''}" data-c="${k}" aria-pressed="${cat===k}">${v}</button>`).join('');
+  $('cats').innerHTML=SEKME.map(([k,v])=>`<button type="button" class="${cat===k?'on':''}" data-c="${k}" aria-pressed="${cat===k}">${v}</button>`).join('');
   const L=items.filter(i=>inS(i)&&(cat==='all'||i.c===cat)).sort((a,b)=>gizliMi(a.n)-gizliMi(b.n)||begenili(b.n)-begenili(a.n)||dl(a)-dl(b)||abc(a,b));
   $('now').innerHTML=L.map(i=>card(i)).join('')||'<p class="empty">Bu seçimde bu hafta ürün yok.</p>';nowMore();
 }
@@ -24534,7 +24554,7 @@ document.addEventListener('click',e=>{
   const n=t.closest('[data-n]');if(n){const i=byName(n.dataset.n);if(i)ac('n',i.n);return}
   const r=t.closest('[data-r]');if(r){const x=REC.find(y=>y.n===r.dataset.r);if(x)ac('r',x.n);return}
   const w=t.closest('[data-w]');if(w){goW(+w.dataset.w);return}
-  const c=t.closest('[data-c]');if(c){cat=c.dataset.c;drawNow();return}
+  const c=t.closest('[data-c]');if(c){cat=c.dataset.c;drawNow();drawTop();return}
   if(t.closest('[data-takac]')){takTum=!takTum;drawCal();return}
   const kd=t.closest('[data-kind]');if(kd){kind=kd.dataset.kind;recN=12;drawHave();return}
   const cu=t.closest('[data-cu]');if(cu){cuis=cu.dataset.cu;recN=12;drawHave();return}
