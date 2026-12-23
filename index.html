@@ -490,6 +490,18 @@ section+section{border-top:0}
 .halkalar>*,.buyuk>*,.satirlar>*{scroll-snap-align:start}
 .halkalar{gap:12px}
 .halkalar>.halka{flex:0 0 76px;justify-content:flex-start}
+.vitrin{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:6px -20px 0;padding:4px 20px;scroll-padding:0 20px}
+.vitrin::-webkit-scrollbar{display:none}
+.vk{flex:0 0 min(64%,250px);aspect-ratio:3/4;position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;scroll-snap-align:center;background:#2a2c30;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.vk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vk .yt{position:absolute;inset:0;display:grid;place-items:center;font-size:48px}
+.vk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))}
+.vk .vy{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;display:flex;flex-direction:column;gap:4px}
+.vk .vt{align-self:flex-start;font-size:12px;font-weight:700;background:#fff;color:#15171a;padding:4px 9px;border-radius:999px}
+.vk b{font-size:26px;line-height:1.05;letter-spacing:-.02em}
+.vnok{display:flex;justify-content:center;gap:6px;margin:10px 0 6px}
+.vnok i{width:6px;height:6px;border-radius:3px;background:var(--line,#ccc);transition:width .3s}
+.vnok i.on{width:20px;background:var(--ink)}
 .buyuk{gap:14px;padding-bottom:14px}
 .buyuk>.card{flex:0 0 min(80%,340px)}
 .satirlar:not(.acik){gap:20px}
@@ -830,6 +842,18 @@ details.grp:has(#missGrup){display:none}
 #pisir .tg2{font-size:13px;min-height:36px;padding:6px 10px;margin:4px 4px 0 0}
 /* Ekran başlıkları her yerde aynı boyda. */
 .sayfa .head h2,#menu .head h2,#pisir .head h2{font-size:20px}
+/* Vitrin altı (2026-12-23): Gitmeden alın ve Yeni gelenler dikey fotoğraf kartlarıyla, yana kayar. */
+#ozet #yeni,#ozet #miss{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+#ozet #yeni::-webkit-scrollbar,#ozet #miss::-webkit-scrollbar{display:none}
+#ozet #yeni>.hk,#ozet #miss>.hk{flex:0 0 112px;min-width:0}
+#ozet #yeni .halka,#ozet #miss .halka{align-items:flex-start;text-align:left;font-size:15px;line-height:1.2;gap:2px;overflow-wrap:normal}
+#ozet #yeni .halka .ph,#ozet #miss .halka .ph{position:relative;width:112px;height:140px;aspect-ratio:auto;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--line)!important;margin-bottom:6px}
+#ozet #yeni .halka .ph img,#ozet #miss .halka .ph img{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;object-fit:cover}
+#ozet #yeni .halka .ph .yt,#ozet #miss .halka .ph .yt{inset:0;border-radius:0}
+#ozet #yeni .halka .ph::after,#ozet #miss .halka .ph::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--can) var(--kalan),rgba(255,255,255,.6) var(--kalan));z-index:1}
+#ozet #yeni .halka small{color:#16a34a}
+#ozet #yeni .halka .kalp,#ozet #miss .halka .kalp{top:6px;right:6px}
+@media(min-width:700px){#ozet #yeni,#ozet #miss{margin-right:0;padding-right:0}}
 </style>
 </head>
 <body>
@@ -845,16 +869,17 @@ details.grp:has(#missGrup){display:none}
 <section id="ozet" class="sayfa"><div class="wrap">
 <nav class="story" id="story" aria-label="Günün paylaşımları"></nav>
 <h1 id="ttl" class="gz">Bu hafta ne alınır?</h1>
+<div class="vitrin" id="vitrin" aria-label="Şu an sezonunda"></div><div class="vnok" id="vnok" aria-hidden="true"></div>
+<div class="sub bol son" style="justify-content:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/></svg><h3>Gitmeden alın</h3></div>
+<details class="grp"><summary>Grupları seç</summary><div class="chips" id="missGrup"></div></details>
+<div class="halkalar gidiyor" id="miss"></div>
+<div id="missMore"></div>
 <div id="yeniB"><div class="sub bol yeni" style="justify-content:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg><h3>Yeni gelenler</h3></div><div class="halkalar" id="yeni"></div></div>
 <div id="mfOzet"></div>
 <div class="buyuk" id="peak"></div>
 <div class="grid" id="peakRest"></div>
 <div id="peakMore"></div>
 <details class="grp"><summary>Grupları seç</summary><div class="chips" id="tamGrup"></div></details>
-<div class="sub bol son" style="justify-content:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/></svg><h3>Gitmeden alın</h3></div>
-<details class="grp"><summary>Grupları seç</summary><div class="chips" id="missGrup"></div></details>
-<div class="halkalar gidiyor" id="miss"></div>
-<div id="missMore"></div>
 <div class="sub"><h3>Şimdi zamanı</h3><span class="mut">Ne yapmak istersiniz?</span></div>
 <div class="zaman" id="zaman"></div>
 <div class="sub"><h3>Bu hafta tezgâhta</h3></div>
@@ -23973,9 +23998,19 @@ function bmAc(n){
 }
 // Ürün halkası can barı gibidir. Yeni gelende dolu ve parlak yeşil; sezonu bitende kısa ve koyu. Beğenilen köşede kalple gösterilir.
 const kalpRozet=n=>begenili(n)?'<i class="kalp" role="img" aria-label="beğendiğiniz">♥</i>':'';
-const urunHalka=(i,oran,renk,yazi)=>`<span class="hk"><button class="halka" data-n="${esc(i.n)}" style="--kalan:${Math.round(oran*100)}%;--can:${renk}" title="${esc(yazi)}" aria-label="${esc(i.n)}, ${esc(yazi)}"><span class="ph">${pic(i,'')}</span>${esc(i.n)}${kalpRozet(i.n)}</button></span>`;
+const urunHalka=(i,oran,renk,yazi)=>`<span class="hk"><button class="halka" data-n="${esc(i.n)}" style="--kalan:${Math.round(oran*100)}%;--can:${renk}" title="${esc(yazi)}" aria-label="${esc(i.n)}, ${esc(yazi)}"><span class="ph">${pic(i,'')}</span>${esc(i.n)}${kalpRozet(i.n)}<small>${esc(yazi[0].toLocaleUpperCase('tr')+yazi.slice(1))}</small></button></span>`;
 // Bitişe kalan gün (en çok 28) halkanın en çok yarısını doldurur; azaldıkça turuncudan koyu kırmızıya döner.
 const sonHalka=({x,d})=>{const k=Math.max(.08,Math.min(.5,d/56));return urunHalka(x.p||x,k,`hsl(${Math.round(k*56)} 80% 34%)`,bitisYazi(x))};
+// Vitrin 4 saniyede bir sonraki karta geçer; dokunulunca, sekme gizliyken ya da "hareketi azalt" açıkken durur.
+let vitT=0,vitDur=0;
+function vitrinKur(){
+  const v=$('vitrin');if(!v||v.dataset.kur)return;v.dataset.kur=1;
+  const az=matchMedia('(prefers-reduced-motion: reduce)');
+  const nokta=()=>{const K=[...v.children],w=K[0]?.offsetWidth+12||1,k=Math.round(v.scrollLeft/w);[...$('vnok').children].forEach((n,j)=>n.classList.toggle('on',j===k))};
+  v.addEventListener('scroll',()=>requestAnimationFrame(nokta),{passive:true});
+  v.addEventListener('pointerdown',()=>{vitDur=Date.now()+8000});
+  clearInterval(vitT);vitT=setInterval(()=>{if(az.matches||document.hidden||Date.now()<vitDur||!v.offsetParent)return;const K=v.children,w=K[0]?.offsetWidth+12;if(!w)return;const son=v.scrollLeft+v.clientWidth>=v.scrollWidth-4;v.scrollTo({left:son?0:v.scrollLeft+w,behavior:'smooth'})},4000);
+}
 function drawTop(){
   const cicekSona=(a,b)=>(a.c==='cicek')-(b.c==='cicek');
   // Önce günü kesin olup bu hafta bitenler, sonra pazarda çok alınanlar.
@@ -23996,6 +24031,12 @@ function drawTop(){
   const peak=tam.filter(i=>!kapali.has(i.c)).sort((a,b)=>cicekSona(a,b)||begenBas.has(b.n)-begenBas.has(a.n)||sLen(a)-sLen(b)||sPos(b)-sPos(a)||abc(a,b));
   destKur('peak',peak,selD+'|'+[...kapali],{bos:tam.length?'Bütün gruplar kapalı. Görmek istediğinize dokunun.':'Bu hafta tam zirvede olan ürün yok.'});
   const kalan=peak;
+  // Vitrin: tam sezonundaki ürünler, pazarda en çok alınanlar önde; kendiliğinden kayar.
+  const vit=peak.filter(i=>i.c!=='cicek').sort((a,b)=>{const x=YAYGIN.indexOf(a.n),y=YAYGIN.indexOf(b.n);return (x<0?999:x)-(y<0?999:y)}).slice(0,6);
+  $('vitrin').innerHTML=vit.map(i=>`<button type="button" class="vk" data-n="${esc(i.n)}" aria-label="${esc(i.n)}, ${esc(bitisYazi(i))}">${pic(i,'')}<span class="vy"><span class="vt">${dl(i)>56?'Tam sezonunda':esc(bitisYazi(i))}</span><b>${esc(i.n)}</b></span></button>`).join('');
+  $('vitrin').hidden=$('vnok').hidden=!vit.length;
+  $('vnok').innerHTML=vit.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');
+  vitrinKur();
   $('peakRest').innerHTML=peakAll?kalan.map(i=>card(i,['Tam zamanı',''])).join(''):'';
   drawEngel();drawBil();bilEsitle();
   const sirali=L=>L.sort((a,b)=>a.localeCompare(b,'tr'));
