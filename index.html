@@ -914,15 +914,19 @@ details.grp:has(#missGrup){display:none}
 /* Menü sade (2026-12-24): kutusuz çizelge, ince çizgiler, küçük yazı. */
 #menu .head h2{font-size:24px}#menu .head .lead{font-size:14px}
 #menu #reroll{min-height:36px;padding:0 14px;font-size:14px}
-#menu .cizelge{background:var(--card);border-radius:16px;padding:6px 10px;box-shadow:0 1px 3px #0001}
-#menu .cizelge .cbas{font-size:11px;font-weight:600;padding:4px 0 6px;text-align:left;border-bottom:1px solid var(--line)}
-#menu .cizelge button{height:auto;min-height:44px;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;text-align:left;font-size:13px;line-height:1.3;gap:8px}
-#menu .cizelge button:last-child{border-bottom:0}
-#menu .cizelge button.on{background:none}
+#menu .cizelge{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:none;padding:0;box-shadow:none}
+@media(min-width:700px){#menu .cizelge{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#menu .cizelge .cbas{display:none}
+#menu .cizelge button{display:flex;flex-direction:column;align-items:stretch;gap:6px;height:auto;min-height:0;margin:0;padding:12px;border:1.5px solid transparent;border-radius:16px;background:var(--card);box-shadow:0 1px 3px #0000000f;text-align:left;font-size:13px;line-height:1.3}
+#menu .cizelge button:last-child{border-bottom:1.5px solid transparent}
+#menu .cizelge button.on{border-color:var(--acc);background:var(--card)}
+#menu .cizelge button b{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:6px;font-size:15px;font-weight:700;color:var(--ink);font-family:var(--baslik)}
 #menu .cizelge button.on b{color:var(--acc)}
-#menu .cizelge button b{font-size:12px;font-weight:700;justify-content:flex-start;align-items:flex-start;color:var(--mut)}
-#menu .cizelge button b span{font-size:11px}
-#menu .cizelge button i{background:none;border-radius:0;padding:0;justify-content:flex-start;align-items:flex-start;text-align:left;color:var(--ink)}
+#menu .cizelge button b span{font-size:12px;font-weight:400;color:var(--mut);font-family:inherit}
+#menu .cizelge button i{display:block;background:none;border-radius:0;padding:0;text-align:left;color:var(--ink);overflow:visible}
+#menu .cizelge button i span{-webkit-line-clamp:2}
+#menu .cizelge button i+i{color:var(--mut)}
+#menu .cizelge button i:nth-of-type(2){color:var(--ink);font-weight:600}
 #menu .cizelge button u{display:none}
 #menu .gunb h3{font-size:18px}
 #menu .gunk .hc{flex-direction:column;align-items:stretch;border-radius:14px;border:0;box-shadow:0 1px 3px #0001;padding:8px;gap:10px}
