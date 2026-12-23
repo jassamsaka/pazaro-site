@@ -934,10 +934,8 @@ details.grp:has(#missGrup){display:none}
 #menu .gunk .ht .btn,#menu .gunk .ht button{min-height:36px;min-width:36px;padding:0 10px;font-size:13px;border-radius:10px}
 #menu .ort{font-size:14px}#menu .ort h3{font-size:16px}
 /* Porsiyon seçici ve malzeme miktarı (2026-12-24). */
-.rv .facts .pors{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.pors button{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.pors button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.pors small{font-size:12px;color:var(--mut);margin-left:2px}
+.pors select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:10px;padding:6px 30px 6px 10px;min-height:38px;cursor:pointer}
+.pors label{display:block;margin-bottom:2px}
 .ing .mik{font-style:normal;font-size:14px;font-weight:700;color:var(--acc);margin-left:6px;white-space:nowrap}
 </style>
 </head>
@@ -24569,7 +24567,7 @@ function showRec(r){
   const steps=d?d.s:r.steps;
   openSheet(`<div class="rv"><div class="hero">${dpic(r)}<button class="x" aria-label="Kapat">✕</button></div><div class="bd">
 <h2 id="shT">${esc(r.n)}</h2><p class="mut">${r.cu===T?'Türk mutfağı':esc(r.cu)+' mutfağı'} · <button class="kb" data-git="tr" data-ad="${esc(r.k)}">${esc(r.k)} ›</button></p>
-<div class="facts"><div><b>${r.t} dk</b>süre</div>${MIK[r.n]?`<div class="pors" role="group" aria-label="Kaç kişilik">${[1,2,4,6].map(k=>`<button type="button" data-pors="${k}" data-ad="${esc(r.n)}" aria-pressed="${(porsiyon[r.n]||MIK[r.n].kisi)===k}">${k}</button>`).join('')}<small>kişilik</small></div>`:`<div><b>${d&&d.p?d.p:4} kişilik</b>porsiyon</div>`}<button data-git="yp" data-ad="${yol(r)}"><b>${yolS(r)} ›</b>yapılışı</button></div>
+<div class="facts"><div><b>${r.t} dk</b>süre</div>${MIK[r.n]?`<div class="pors"><label><select data-pors="${esc(r.n)}" aria-label="Kaç kişilik">${[1,2,3,4,5,6,7,8].map(k=>`<option value="${k}"${(porsiyon[r.n]||MIK[r.n].kisi)===k?' selected':''}>${k} kişilik</option>`).join('')}</select></label>porsiyon</div>`:`<div><b>${d&&d.p?d.p:4} kişilik</b>porsiyon</div>`}<button data-git="yp" data-ad="${yol(r)}"><b>${yolS(r)} ›</b>yapılışı</button></div>
 ${aletNot(yol(r))}
 ${btags(r).length?dugmeler(btags(r),'o',r.n):''}
 <div class="cols"><div><h4>Malzemeler</h4><ul class="ing" id="recIng">${ingHtml(r)}</ul></div>
@@ -24639,7 +24637,6 @@ document.addEventListener('click',e=>{
   // Bölüm bağlantıları tarayıcıya bırakılmaz: yoksa sayfa, yer kaydedilmeden başa atlar. Açık sekmeye yeniden dokunmak başa döner.
   const bag=t.closest('a[href^="#"]');if(bag&&secs.includes(bag.getAttribute('href').slice(1))){e.preventDefault();const s=bag.getAttribute('href').slice(1);
     if(s===acikS){if(history.state?.mfs)history.back();if($('q').value)araKapat();scrollTo({top:0,behavior:'instant'})}else git(s);return}
-  const ps=t.closest('[data-pors]');if(ps){const r=REC.find(x=>x.n===ps.dataset.ad);porsiyon[r.n]=+ps.dataset.pors;ps.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ps));$('recIng').innerHTML=ingHtml(r);return}
   const ad=t.closest('.steps .adim');if(ad){const on=ad.getAttribute('aria-pressed')!=='true';ad.setAttribute('aria-pressed',on);return}
   if(t.id==='recGorunum'){recListe=!recListe;recN=12;drawHave();return}
   if(bilTik(t)||storyTik(t)||araTik(t)||payTik(t)||mfTik(t)||tercihTik(t))return;
@@ -24788,6 +24785,7 @@ $('cred').innerHTML=CREDITS.map(({n,f,a,l,u})=>`<li>${esc(n)}: ${u?`<a href="${e
 addEventListener('claude:export',e=>e.detail.setRows('#now',items.map(i=>({Ürün:i.n,Tür:CAT[i.c],Sezon:rng(i),Nereden:i.s.map(x=>SRCN[x]).join(', '),'Başlıca yerler':i.il,'Özellikleri':(NUT[i.n]||[]).join('; ')}))));
 uygula();all();
 $('sevL').innerHTML=adListe().sort((a,b)=>a.localeCompare(b,'tr')).map(n=>`<option value="${esc(n)}">`).join('');
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-pors]');if(!s)return;const r=REC.find(x=>x.n===s.dataset.pors);if(!r)return;porsiyon[r.n]=+s.value;$('recIng').innerHTML=ingHtml(r)});
 }
 
 // Giriş ve hesap: kayıtlar telefonda durur, giriş yapılırsa hesaba da yazılır.
