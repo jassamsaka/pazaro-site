@@ -888,6 +888,25 @@ details.grp:has(#missGrup){display:none}
 .vmod button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .vmod button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
 .vmod button[data-vmod=yeni].on svg{color:#16a34a}.vmod button[data-vmod=son].on svg{color:var(--warn)}
+/* Yemekler sade (2026-12-24): tek sıra küçük filtreler, iki sütun fotoğraflı tarif ızgarası. */
+#pisir .head h2{font-size:24px;margin:0 0 8px}
+#pisir #istek,#pisir #kinds{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 8px 0;padding:0 20px 0 0}
+#pisir #istek::-webkit-scrollbar,#pisir #kinds::-webkit-scrollbar{display:none}
+#pisir #istek .chip,#pisir #kinds .chip,#pisir #cuis .chip{flex:none;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:700;box-shadow:none}
+#pisir #istek .chip.on,#pisir #kinds .chip.on,#pisir #cuis .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#pisir #kinds .chip{min-height:30px;font-size:13px;font-weight:600;background:transparent}
+#pisir .tg2{font-size:13px;margin:0 10px 6px 0;display:inline-block}
+#pisir details.ac summary{font-size:13px;min-height:36px}
+@media(min-width:700px){#pisir #istek,#pisir #kinds{margin-right:0;padding-right:0}}
+#pisir #recs.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:8px}
+@media(min-width:700px){#pisir #recs.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#pisir #recs.grid .card{border:0;background:none;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}
+#pisir #recs.grid .card .ph{position:relative;width:100%;aspect-ratio:4/3;height:auto;max-height:none;border-radius:14px;overflow:hidden;margin:0}
+#pisir #recs.grid .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pisir #recs.grid .card .tx{padding:0;gap:2px;display:flex;flex-direction:column}
+#pisir #recs.grid .card .tx b{font-size:15px;line-height:1.25}
+#pisir #recs.grid .card .meta{font-size:12px;color:var(--mut,#6b7075)}
+#pisir #recs.grid .card .bt,#pisir #recs.grid .card .rozetler,#pisir #recs.grid .card .bts{display:none}
 </style>
 </head>
 <body>
@@ -970,7 +989,8 @@ details.grp:has(#missGrup){display:none}
 <div class="head"><div><h2>Ne pişirsem?</h2></div></div>
 <div class="chips" id="istek" role="group" aria-label="Ne tür tarif istersiniz?"></div>
 <a class="tg2" href="#mutfak">Evdekiler Mutfağım’da ›</a> <a class="tg2" href="#tablo">Elinizdekilerle ne yapılır ›</a>
-<details class="ac"><summary>Başka tür ve mutfak seç</summary><div class="chips" id="kinds"></div><div class="chips" id="cuis"></div></details>
+<div class="chips" id="kinds" role="group" aria-label="Yemek türü"></div>
+<details class="ac"><summary>Mutfak seç</summary><div class="chips" id="cuis"></div></details>
 <div class="buyuk" id="recs"></div>
 <button class="btn s more" id="recGorunum" type="button">Liste olarak gör</button>
 <div id="recMore" class="dv" hidden>Yükleniyor…</div>
@@ -24127,7 +24147,7 @@ const YOL_AD=['Fırın','Izgara','Tava','Tencere'];
 // Sayfanın başında sorulan tür; kalanı "Başka tür" altında.
 const ISTEK=['Hepsi','Evdekilerle','Pratik','Fit','Sevdiklerim','Tek ürün alarak'];
 const KINDS=['Bu ayın yemekleri',...YOL_AD,...SINIF,...MALZEME];
-let recListe=false;
+let recListe=true;
 const bosYazi=()=>kind==='Evdekilerle'&&!have.size?'Evde olanları Mutfağım’da ekleyin, onlarla yapılan yemekler burada görünür.':kind==='Sevdiklerim'?'Henüz beğendiğiniz yemek yok; kartı sağa kaydırınca burada görünür.':have.size?'Seçtiklerinizle eşleşen tarif bulunamadı; başka bir malzeme ekleyin.':'Bu türde bu hafta önerimiz yok.';
 function drawHave(ekle=0){
   const turCip=k=>`<button class="chip${kind===k?' on':''}" data-kind="${k}" aria-pressed="${kind===k}">${k}</button>`;
