@@ -23825,8 +23825,10 @@ const vSort=i=>{const cov=[...Array(366)].map((_,x)=>x>0&&i.v.some(v=>inR(v.R,x)
 const rTxt=R=>R.map(([s,e])=>fmt(s)+' – '+fmt(e)).join(', ');
 const SRCN={b:'Tarla ve bahçe',s:'Sera',d:'Deniz',c:'Çiftlik',t:'Göl ve baraj',y:'Doğadan toplanır',i:'İthal de gelir',g:'Yöresel ürün'};
 // Bu hafta sekmeleri: yalnız sezonu olan gruplar.
-const SEKME=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['balik','Balık'],['mantar','Mantar'],['cicek','Çiçek']];
-const grupOk=i=>cat==='all'||i.c===cat;
+const SEKME=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['balik','Balık'],['baharat','Baharat'],['mantar','Mantar'],['cicek','Çiçek']];
+// Baharat sekmesi: verideki taze otlar (sebze grubunda durur). Kuru baharat yıl boyu satıldığı için sezon takviminde yok.
+const OTLAR=new Set(['Maydanoz','Dereotu','Nane','Fesleğen','Tere']);
+const grupOk=i=>cat==='all'||(cat==='baharat'?OTLAR.has(i.n):i.c===cat);
 const CATS=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['mantar','Mantar'],['balik','Balık'],['cicek','Çiçek'],['bakliyat','Bakliyat'],['kuru','Kuru yemiş']];
 // Tarifler data/tarifler.json, mutfak bilgileri data/mutfak.json'dan gelir.
 const PANTRY=DB.mutfak.evde;
@@ -24086,7 +24088,7 @@ function drawTop(){
 const nowMore=()=>{const k=$('now').classList.contains('kisa'),n=$('now').querySelectorAll('.card').length;$('nowMore').hidden=n<13;$('nowMore').textContent=k?`Hepsini göster (${n})`:'Daha az göster'};
 function drawNow(){
   $('cats').innerHTML=SEKME.map(([k,v])=>`<button type="button" class="${cat===k?'on':''}" data-c="${k}" aria-pressed="${cat===k}">${v}</button>`).join('');
-  const L=items.filter(i=>inS(i)&&(cat==='all'||i.c===cat)).sort((a,b)=>gizliMi(a.n)-gizliMi(b.n)||begenili(b.n)-begenili(a.n)||dl(a)-dl(b)||abc(a,b));
+  const L=items.filter(i=>inS(i)&&grupOk(i)).sort((a,b)=>gizliMi(a.n)-gizliMi(b.n)||begenili(b.n)-begenili(a.n)||dl(a)-dl(b)||abc(a,b));
   $('now').innerHTML=L.map(i=>card(i)).join('')||'<p class="empty">Bu seçimde bu hafta ürün yok.</p>';nowMore();
 }
 const arti=r=>{const v=sepet.has(r.n);return `<button class="add${v?' on':''}" data-sp="${esc(r.n)}" aria-pressed="${v}" aria-label="${esc(r.n)} ${v?'sepette, çıkar':'sepete ekle'}">${v?'✓ Sepete eklendi':'+'}</button>`};
