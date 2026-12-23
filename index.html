@@ -928,14 +928,21 @@ details.grp:has(#missGrup){display:none}
 #menu .cizelge button i+i{color:var(--mut)}
 #menu .cizelge button i:nth-of-type(2){color:var(--ink);font-weight:600}
 #menu .cizelge button u{display:none}
-#menu .gunb h3{font-size:18px}
-#menu .gunk .hc{flex-direction:column;align-items:stretch;border-radius:14px;border:0;box-shadow:0 1px 3px #0001;padding:8px;gap:10px}
-#menu .gunk .oa{display:flex;align-items:center;gap:12px;padding:0;flex:1;min-width:0}
-#menu .gunk .oa .ph{flex:none;width:64px;height:64px;margin:0;border-radius:10px}
-#menu .gunk .oa b{font-size:15px}#menu .gunk .oa small,#menu .gunk .oa em,#menu .gunk .oa u{font-size:12px;margin-top:2px}
-#menu .gunk .ht{flex-direction:row;justify-content:flex-end;padding:0;gap:6px;flex:none}
-#menu .gunk .ht>*{flex:none!important;width:auto!important}
-#menu .gunk .ht .btn,#menu .gunk .ht button{min-height:36px;min-width:36px;padding:0 10px;font-size:13px;border-radius:10px}
+#menu .gunk{gap:0;margin-top:14px;background:var(--card);border-radius:16px;box-shadow:0 1px 3px #0000000f;padding:4px 12px}
+#menu .gunb{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+#menu .gunb h3{font-size:15px;margin:0}
+#menu .gunb button{width:32px;height:32px;min-height:0;border-radius:50%;font-size:16px;padding:0}
+#menu .gunk .hc{flex-direction:row;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:10px 0;height:auto}
+#menu .gunk .hc:last-of-type{border-bottom:0}
+#menu .gunk .oa{display:flex;align-items:center;gap:10px;padding:0;flex:1;min-width:0}
+#menu .gunk .oa .ph{flex:none;width:48px;height:48px;margin:0;border-radius:10px}
+#menu .gunk .oa .ph .tms,#menu .gunk .oa .ph small{display:none}
+#menu .gunk .oa .tur{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+#menu .gunk .oa b{font-size:14px;line-height:1.25}
+#menu .gunk .oa small,#menu .gunk .oa em,#menu .gunk .oa u{font-size:12px;margin-top:1px}
+#menu .gunk .ht{flex-direction:row;align-items:center;padding:0;gap:4px;flex:none}
+#menu .gunk .ht>*{flex:none!important;width:32px!important;height:32px;min-height:0!important;min-width:0!important;padding:0!important;border-radius:50%!important;font-size:15px!important;display:flex;align-items:center;justify-content:center}
+#menu .gunk .ht .tb:empty{display:none}
 #menu .ort{font-size:14px}#menu .ort h3{font-size:16px}
 /* Porsiyon seçici ve malzeme miktarı (2026-12-24). */
 .pors select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:10px;padding:6px 30px 6px 10px;min-height:38px;cursor:pointer}
@@ -24344,7 +24351,7 @@ function drawMenu(){
   menuSakla();
   const hucre=(y,g)=>{const r=y.r,tur=SUTUNLAR[y.sutun][0];if(cikan.has(r.n)){const i=menu.indexOf(y);return `<div class="hc yok"><i class="tur">${tur}</i>${y.bos?`<span>Boş bırakıldı</span>`:`<span>${esc(r.n)} çıkarıldı</span>`}<div class="yokd"><button class="btn a" data-moner="${i}">Başka yemek öner</button><button class="btn s" data-mlist="${i}">Listeden seç</button>${y.bos?'':`<button class="btn s" data-mbos="${i}">Boş bırak</button>`}<button class="btn s" data-geti="${esc(r.n)}">Geri getir</button></div></div>`;}
     const bl=btags(r).filter(x=>x.startsWith('Yüksek')).slice(0,2),kac=y.sure>1&&y.sutun!=='icecek'?(g===y.gun?`Bir kez pişer, ${y.sure} gün yenir`:`Önceden pişti · ${g-y.gun+1}. gün`):'';
-    return `<div class="hc${y.benim?' benim':''}"><button class="oa" data-r="${esc(r.n)}" aria-label="${esc(r.n)}${y.benim?', sizin eklediğiniz':' tarifi'}"><span class="ph">${dpic(r)}</span><span class="tx"><i class="tur">${tur}</i><b>${tIk(r)}${esc(r.n)}</b><small>${r.t} dk${bl.length?' · '+bl.join(', '):''}</small>${kac?`<small>${kac}</small>`:''}${y.benim?'<em>Siz eklediniz</em>':''}</span></button><div class="ht">${y.gecmis?.length?`<button class="kb" data-onceki="${menu.indexOf(y)}" aria-label="Önceki yemeğe dön">↶ Geri al</button>`:''}${y.benim?'<span class="tb"></span>':`<button class="tb" data-degis="${menu.indexOf(y)}" aria-label="${esc(r.n)}, başka yemekle değiştir">↻ Değiştir</button>`}${arti(r)}<button class="cik" data-cik="${esc(r.n)}"${y.benim?` data-benim="${y.gun}"`:''} aria-label="${esc(r.n)} menüden çıkar">✕</button></div></div>`};
+    return `<div class="hc${y.benim?' benim':''}"><button class="oa" data-r="${esc(r.n)}" aria-label="${esc(r.n)}${y.benim?', sizin eklediğiniz':' tarifi'}"><span class="ph">${dpic(r)}</span><span class="tx"><i class="tur">${tur}</i><b>${tIk(r)}${esc(r.n)}</b><small>${r.t} dk${bl.length?' · '+bl.join(', '):''}</small>${kac?`<small>${kac}</small>`:''}${y.benim?'<em>Siz eklediniz</em>':''}</span></button><div class="ht">${y.gecmis?.length?`<button class="kb" data-onceki="${menu.indexOf(y)}" aria-label="Önceki yemeğe dön" title="Geri al">↶</button>`:''}${y.benim?'<span class="tb"></span>':`<button class="tb" data-degis="${menu.indexOf(y)}" aria-label="${esc(r.n)}, başka yemekle değiştir" title="Değiştir">↻</button>`}${arti(r)}<button class="cik" data-cik="${esc(r.n)}"${y.benim?` data-benim="${y.gun}"`:''} aria-label="${esc(r.n)} menüden çıkar">✕</button></div></div>`};
   const G=gorunen(),kalan=G.filter(y=>!cikan.has(y.r.n));
   const ortak=new Map();for(const y of kalan)for(const n of taze(y.r))ortak.set(n,(ortak.get(n)||new Map()).set(y.r.n,y.gun));
   // Taze ürün en çok üç gün beklesin diye yalnızca birbirine yakın günler yazılır.
