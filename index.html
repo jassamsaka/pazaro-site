@@ -878,6 +878,9 @@ details.grp:has(#missGrup){display:none}
 #ozet #now .card .tx small{padding:0;background:none;border:0;text-indent:0}
 #ozet #now .card .add{position:absolute;top:6px;right:6px;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;font-size:18px;line-height:1;overflow:hidden;white-space:nowrap;z-index:2}
 #ozet #now .card .add.on{font-size:0}#ozet #now .card .add.on::before{content:"✓";font-size:16px}
+/* Üstteki paylaşım şeridi kalktı; paylaşımlar vitrinde (2026-12-23). */
+#ozet #story{display:none}
+.vk b.vbas{display:block;height:auto;font-size:19px;line-height:1.15;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -24071,10 +24074,12 @@ function drawTop(){
   destKur('peak',peak,selD+'|'+[...kapali],{bos:tam.length?'Bütün gruplar kapalı. Görmek istediğinize dokunun.':'Bu hafta tam zirvede olan ürün yok.'});
   const kalan=peak;
   // Vitrin: tam sezonundaki ürünler, pazarda en çok alınanlar önde; kendiliğinden kayar.
-  const vit=peak.filter(i=>cat==='cicek'||i.c!=='cicek').sort((a,b)=>{const x=YAYGIN.indexOf(a.n),y=YAYGIN.indexOf(b.n);return (x<0?999:x)-(y<0?999:y)}).slice(0,6);
-  $('vitrin').innerHTML=vit.map(i=>`<button type="button" class="vk" data-n="${esc(i.n)}" aria-label="${esc(i.n)}, ${esc(bitisYazi(i))}">${pic(i,'')}<span class="vy"><span class="vt">${dl(i)>56?'Tam sezonunda':esc(bitisYazi(i))}</span><b>${esc(i.n)}</b></span></button>`).join('');
+  // Vitrin: önce günün paylaşımları (sezon notu), sonra tam sezonundakiler; seçili sekmeye göre süzülür.
+  const stK=new Set(),stL=storyL().filter(p=>{const i=byName(p.urun);if(!i||!grupOk(i)||gizliMi(i.n)||stK.has(i.n))return false;stK.add(i.n);return true}).slice(0,4);
+  const vit=[...stL.map(p=>({p,i:byName(p.urun)})),...peak.filter(i=>(cat==='cicek'||i.c!=='cicek')&&!stK.has(i.n)).sort((a,b)=>{const x=YAYGIN.indexOf(a.n),y=YAYGIN.indexOf(b.n);return (x<0?999:x)-(y<0?999:y)}).map(i=>({i}))].slice(0,8);
+  $('vitrin').innerHTML=vit.map(({p,i})=>p?`<button type="button" class="vk" data-story="${esc(storyAd(p))}" aria-label="${esc(payBaslik(p))}">${storyFoto(p)}<span class="vy"><span class="vt">${esc(i.n)}</span><b class="vbas">${esc(payBaslik(p))}</b></span></button>`:`<button type="button" class="vk" data-n="${esc(i.n)}" aria-label="${esc(i.n)}, ${esc(bitisYazi(i))}">${pic(i,'')}<span class="vy"><span class="vt">${dl(i)>56?'Tam sezonunda':esc(bitisYazi(i))}</span><b>${esc(i.n)}</b></span></button>`).join('');
   $('vitrin').hidden=$('vnok').hidden=!vit.length;
-  $('vnok').innerHTML=vit.map((i,k)=>`<button type="button" class="${k?'':'on'}" aria-label="${esc(i.n)} kartına git"${k?'':' aria-current="true"'}></button>`).join('');
+  $('vnok').innerHTML=vit.map(({i},k)=>`<button type="button" class="${k?'':'on'}" aria-label="${esc(i.n)} kartına git"${k?'':' aria-current="true"'}></button>`).join('');
   vitrinKur();
   $('peakRest').innerHTML=peakAll?kalan.map(i=>card(i,['Tam zamanı',''])).join(''):'';
   drawEngel();drawBil();bilEsitle();
