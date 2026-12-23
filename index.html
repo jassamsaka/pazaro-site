@@ -881,6 +881,13 @@ details.grp:has(#missGrup){display:none}
 /* Üstteki paylaşım şeridi kalktı; paylaşımlar vitrinde (2026-12-23). */
 #ozet #story{display:none}
 .vk b.vbas{display:block;height:auto;font-size:19px;line-height:1.15;letter-spacing:-.01em}
+/* Vitrin seçimi: öne çıkanlar, taze gelenler, kaçmak üzere (2026-12-23). */
+.vmod{display:flex;gap:8px;margin:-4px 0 10px;overflow-x:auto;scrollbar-width:none}
+.vmod::-webkit-scrollbar{display:none}
+.vmod button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mut,#6b7075);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.vmod button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vmod button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.vmod button[data-vmod=yeni].on svg{color:#16a34a}.vmod button[data-vmod=son].on svg{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -897,6 +904,7 @@ details.grp:has(#missGrup){display:none}
 <nav class="story" id="story" aria-label="Günün paylaşımları"></nav>
 <h1 id="ttl" class="gz">Bu hafta ne alınır?</h1>
 <nav class="sekmeler" id="cats" aria-label="Ürün grubu"></nav>
+<div class="vmod" id="vmod" role="group" aria-label="Vitrinde ne gösterilsin"></div>
 <div class="vitrin" id="vitrin" aria-label="Şu an sezonunda"></div><div class="vnok" id="vnok" role="group" aria-label="Vitrin kartları"></div>
 <div class="sub bol son" style="justify-content:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/></svg><h3>Gitmeden alın</h3></div>
 <details class="grp"><summary>Grupları seç</summary><div class="chips" id="missGrup"></div></details>
@@ -23831,6 +23839,8 @@ const SRCN={b:'Tarla ve bahçe',s:'Sera',d:'Deniz',c:'Çiftlik',t:'Göl ve baraj
 const SEKME=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['balik','Balık'],['baharat','Baharat'],['mantar','Mantar'],['cicek','Çiçek']];
 // Baharat sekmesi: verideki taze otlar (sebze grubunda durur). Kuru baharat yıl boyu satıldığı için sezon takviminde yok.
 const OTLAR=new Set(['Maydanoz','Dereotu','Nane','Fesleğen','Tere']);
+let vmod='one';
+const VMOD=[['one','Öne çıkan','<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/>'],['yeni','Taze geldi','<path d="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z"/>'],['son','Kaçıyor','<path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/>']];
 const grupOk=i=>cat==='all'||(cat==='baharat'?OTLAR.has(i.n):i.c===cat);
 const CATS=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['mantar','Mantar'],['balik','Balık'],['cicek','Çiçek'],['bakliyat','Bakliyat'],['kuru','Kuru yemiş']];
 // Tarifler data/tarifler.json, mutfak bilgileri data/mutfak.json'dan gelir.
@@ -24077,7 +24087,10 @@ function drawTop(){
   // Vitrin: önce günün paylaşımları (sezon notu), sonra tam sezonundakiler; seçili sekmeye göre süzülür.
   const stK=new Set(),stL=storyL().filter(p=>{const i=byName(p.urun);if(!i||!grupOk(i)||gizliMi(i.n)||stK.has(i.n))return false;stK.add(i.n);return true}).slice(0,4);
   const vit=[...stL.map(p=>({p,i:byName(p.urun)})),...peak.filter(i=>(cat==='cicek'||i.c!=='cicek')&&!stK.has(i.n)).sort((a,b)=>{const x=YAYGIN.indexOf(a.n),y=YAYGIN.indexOf(b.n);return (x<0?999:x)-(y<0?999:y)}).map(i=>({i}))].slice(0,8);
-  $('vitrin').innerHTML=vit.map(({p,i})=>p?`<button type="button" class="vk" data-story="${esc(storyAd(p))}" aria-label="${esc(payBaslik(p))}">${storyFoto(p)}<span class="vy"><span class="vt">${esc(i.n)}</span><b class="vbas">${esc(payBaslik(p))}</b></span></button>`:`<button type="button" class="vk" data-n="${esc(i.n)}" aria-label="${esc(i.n)}, ${esc(bitisYazi(i))}">${pic(i,'')}<span class="vy"><span class="vt">${dl(i)>56?'Tam sezonunda':esc(bitisYazi(i))}</span><b>${esc(i.n)}</b></span></button>`).join('');
+  $('vmod').innerHTML=VMOD.map(([k,v,s])=>`<button type="button" class="${vmod===k?'on':''}" data-vmod="${k}" aria-pressed="${vmod===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${v}</button>`).join('');
+  if(vmod==='yeni')vit.splice(0,vit.length,...yeni.map(i=>({i,tag:'Taze geldi'})));
+  if(vmod==='son')vit.splice(0,vit.length,...son.slice(0,8).map(({x})=>({i:x.p||x,tag:bitisYazi(x)})));
+  $('vitrin').innerHTML=vit.map(({p,i,tag})=>p?`<button type="button" class="vk" data-story="${esc(storyAd(p))}" aria-label="${esc(payBaslik(p))}">${storyFoto(p)}<span class="vy"><span class="vt">${esc(i.n)}</span><b class="vbas">${esc(payBaslik(p))}</b></span></button>`:`<button type="button" class="vk" data-n="${esc(i.n)}" aria-label="${esc(i.n)}, ${esc(tag||bitisYazi(i))}">${pic(i,'')}<span class="vy"><span class="vt">${tag?esc(tag):dl(i)>56?'Tam sezonunda':esc(bitisYazi(i))}</span><b>${esc(i.n)}</b></span></button>`).join('');
   $('vitrin').hidden=$('vnok').hidden=!vit.length;
   $('vnok').innerHTML=vit.map(({i},k)=>`<button type="button" class="${k?'':'on'}" aria-label="${esc(i.n)} kartına git"${k?'':' aria-current="true"'}></button>`).join('');
   vitrinKur();
@@ -24562,6 +24575,7 @@ document.addEventListener('click',e=>{
   const r=t.closest('[data-r]');if(r){const x=REC.find(y=>y.n===r.dataset.r);if(x)ac('r',x.n);return}
   const w=t.closest('[data-w]');if(w){goW(+w.dataset.w);return}
   const c=t.closest('[data-c]');if(c){cat=c.dataset.c;drawNow();drawTop();return}
+  const vm=t.closest('[data-vmod]');if(vm){vmod=vm.dataset.vmod;drawTop();$('vitrin').scrollTo({left:0});return}
   if(t.closest('[data-takac]')){takTum=!takTum;drawCal();return}
   const kd=t.closest('[data-kind]');if(kd){kind=kd.dataset.kind;recN=12;drawHave();return}
   const cu=t.closest('[data-cu]');if(cu){cuis=cu.dataset.cu;recN=12;drawHave();return}
