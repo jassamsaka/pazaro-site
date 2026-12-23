@@ -911,6 +911,28 @@ details.grp:has(#missGrup){display:none}
 .steps .adim{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;color:inherit;font:inherit;line-height:1.45;cursor:pointer}
 .steps .adim[aria-pressed=true] span{color:var(--mut,#8a8f95);text-decoration:line-through}
 .steps li:has(.adim[aria-pressed=true])::marker{color:#16a34a}
+/* Menü sade (2026-12-24): kutusuz çizelge, ince çizgiler, küçük yazı. */
+#menu .head h2{font-size:24px}#menu .head .lead{font-size:14px}
+#menu #reroll{min-height:36px;padding:0 14px;font-size:14px}
+#menu .cizelge{background:var(--card);border-radius:16px;padding:6px 10px;box-shadow:0 1px 3px #0001}
+#menu .cizelge .cbas{font-size:11px;font-weight:600;padding:4px 0 6px;text-align:left;border-bottom:1px solid var(--line)}
+#menu .cizelge button{height:auto;min-height:44px;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;text-align:left;font-size:13px;line-height:1.3;gap:8px}
+#menu .cizelge button:last-child{border-bottom:0}
+#menu .cizelge button.on{background:none}
+#menu .cizelge button.on b{color:var(--acc)}
+#menu .cizelge button b{font-size:12px;font-weight:700;justify-content:flex-start;align-items:flex-start;color:var(--mut)}
+#menu .cizelge button b span{font-size:11px}
+#menu .cizelge button i{background:none;border-radius:0;padding:0;justify-content:flex-start;align-items:flex-start;text-align:left;color:var(--ink)}
+#menu .cizelge button u{display:none}
+#menu .gunb h3{font-size:18px}
+#menu .gunk .hc{flex-direction:column;align-items:stretch;border-radius:14px;border:0;box-shadow:0 1px 3px #0001;padding:8px;gap:10px}
+#menu .gunk .oa{display:flex;align-items:center;gap:12px;padding:0;flex:1;min-width:0}
+#menu .gunk .oa .ph{flex:none;width:64px;height:64px;margin:0;border-radius:10px}
+#menu .gunk .oa b{font-size:15px}#menu .gunk .oa small,#menu .gunk .oa em,#menu .gunk .oa u{font-size:12px;margin-top:2px}
+#menu .gunk .ht{flex-direction:row;justify-content:flex-end;padding:0;gap:6px;flex:none}
+#menu .gunk .ht>*{flex:none!important;width:auto!important}
+#menu .gunk .ht .btn,#menu .gunk .ht button{min-height:36px;min-width:36px;padding:0 10px;font-size:13px;border-radius:10px}
+#menu .ort{font-size:14px}#menu .ort h3{font-size:16px}
 </style>
 </head>
 <body>
