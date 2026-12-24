@@ -16,10 +16,10 @@
 <link href="fontlar/fontlar.css" rel="stylesheet">
 <style>
 :root{color-scheme:only light;
---bg:light-dark(#f4eedc,#111510);--card:light-dark(#fcf8ec,#1a2018);--ink:light-dark(#1f2a1c,#ebeee4);--mut:light-dark(#52604c,#a3ae9c);
---line:light-dark(#ded7bd,#2c3429);--soft:light-dark(#eae6cc,#232b20);--acc:light-dark(#2f5d34,#95cc8c);--accs:light-dark(#dde9c8,#22321f);
---warn:light-dark(#a23a22,#ee9274);--warns:light-dark(#fbece6,#37211a);--gunes:light-dark(#8a5200,#e8b357);--r:22px;--baslik:Lora,Georgia,serif;
---cz-dis:light-dark(#4a473a,#d8d4c0);--cz-krem:light-dark(#dcc489,#e9d9b4);--cz-ak:light-dark(#cfd4c2,#eef0e2);--golge:0 10px 24px -14px light-dark(#1f2a1c55,#000c)}
+--bg:light-dark(#f6f7f4,#0f1311);--card:light-dark(#ffffff,#181d1a);--ink:light-dark(#16201b,#eef1ed);--mut:light-dark(#5a655f,#a2aca6);
+--line:light-dark(#e7eae5,#272d29);--soft:light-dark(#eff1ec,#20261f);--acc:light-dark(#137547,#7fd3a4);--accs:light-dark(#e4f3ea,#1c2e24);
+--warn:light-dark(#a23a22,#ee9274);--warns:light-dark(#fbece6,#37211a);--gunes:light-dark(#8a5200,#e8b357);--r:18px;--baslik:"Nunito Sans",system-ui,-apple-system,sans-serif;
+--cz-dis:light-dark(#4a473a,#d8d4c0);--cz-krem:light-dark(#dcc489,#e9d9b4);--cz-ak:light-dark(#cfd4c2,#eef0e2);--golge:0 1px 2px light-dark(#16201b0f,#0006),0 8px 24px -12px light-dark(#16201b26,#000a)}
 /* Görünüm telefonun ayarına bakmaz: gündüz varsayılandır, gece yalnız üstteki düğmeyle seçilir. */
 :root[data-tema=gece]{color-scheme:only dark}
 *{box-sizing:border-box;min-width:0}
@@ -948,6 +948,20 @@ details.grp:has(#missGrup){display:none}
 .pors select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:10px;padding:6px 30px 6px 10px;min-height:38px;cursor:pointer}
 .pors label{display:block;margin-bottom:2px}
 .ing .mik{font-style:normal;font-size:14px;font-weight:700;color:var(--acc);margin-left:6px;white-space:nowrap}
+
+/* Modern sade görünüm (25 Aralık) */
+body{font-size:16px;letter-spacing:-.005em}
+h1,h2,h3,.brand{letter-spacing:-.025em}
+h2{font-weight:800}
+.card,.sr,.zaman button,.trS button,.karo{border-color:transparent;box-shadow:var(--golge)}
+.sekmeler{gap:8px}
+.sekmeler button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border:0;background:var(--card);box-shadow:var(--golge);font-size:14.5px;font-weight:700;color:var(--mut);transition:background .2s,color .2s}
+.sekmeler button svg{flex:none;color:var(--acc)}
+.sekmeler button.on{background:var(--acc);color:#fff}
+.sekmeler button.on svg{color:#fff}
+.sekmeler button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ara input{border:0;box-shadow:var(--golge)}
+.sec{border-top:0;box-shadow:0 -1px 0 var(--line),0 -8px 24px -16px #0003}
 </style>
 </head>
 <body>
@@ -23918,7 +23932,9 @@ const vSort=i=>{const cov=[...Array(366)].map((_,x)=>x>0&&i.v.some(v=>inR(v.R,x)
 const rTxt=R=>R.map(([s,e])=>fmt(s)+' – '+fmt(e)).join(', ');
 const SRCN={b:'Tarla ve bahçe',s:'Sera',d:'Deniz',c:'Çiftlik',t:'Göl ve baraj',y:'Doğadan toplanır',i:'İthal de gelir',g:'Yöresel ürün'};
 // Bu hafta sekmeleri: yalnız sezonu olan gruplar.
-const SEKME=[['all','Hepsi'],['meyve','Meyve'],['sebze','Sebze'],['balik','Balık'],['baharat','Baharat'],['mantar','Mantar'],['cicek','Çiçek']];
+const SIK={all:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',meyve:'<path d="M12 7c-1-2-3-3-5-2.5"/><path d="M12 7c4-2 8 1 8 6 0 5-3.5 8-5.5 8-1.2 0-1.6-.6-2.5-.6s-1.3.6-2.5.6C7.5 21 4 18 4 13c0-5 4-8 8-6Z"/>',sebze:'<path d="M14.5 9.5 4 20l1-6 7-7"/><path d="M14.5 9.5c2-2 2-4.5 0-6.5"/><path d="M14.5 9.5c2-2 4.5-2 6.5 0"/><path d="M14.5 9.5 17 7"/>',balik:'<path d="M2 12c3-5 9-7 14-3l5-3v12l-5-3c-5 4-11 2-14-3Z"/><circle cx="7.5" cy="11" r=".8" fill="currentColor"/>',baharat:'<path d="M5 20c0-9 6-15 15-15 0 9-6 15-15 15Z"/><path d="M5 20 14 11"/>',mantar:'<path d="M3 12a9 7 0 0 1 18 0Z"/><path d="M9.5 12v6.5a2.5 2.5 0 0 0 5 0V12"/>',cicek:'<circle cx="12" cy="9" r="2.5"/><path d="M12 6.5a3 3 0 1 1 3.5 3.5M12 6.5a3 3 0 1 0-3.5 3.5M9.5 10a3 3 0 1 0 2.5 3.5m2.5-3.5a3 3 0 1 1-2.5 3.5"/><path d="M12 13.5V21"/>'};
+const sik=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SIK[k]||''}</svg>`;
+const SEKME=[['all','Ana sayfa'],['meyve','Meyve'],['sebze','Sebze'],['balik','Balık'],['baharat','Baharat'],['mantar','Mantar'],['cicek','Çiçek']];
 // Baharat sekmesi: verideki taze otlar (sebze grubunda durur). Kuru baharat yıl boyu satıldığı için sezon takviminde yok.
 const OTLAR=new Set(['Maydanoz','Dereotu','Nane','Fesleğen','Tere']);
 let vmod='one';
@@ -24187,7 +24203,7 @@ function drawTop(){
 }
 const nowMore=()=>{const k=$('now').classList.contains('kisa'),n=$('now').querySelectorAll('.card').length;$('nowMore').hidden=n<13;$('nowMore').textContent=k?`Hepsini göster (${n})`:'Daha az göster'};
 function drawNow(){
-  $('cats').innerHTML=SEKME.map(([k,v])=>`<button type="button" class="${cat===k?'on':''}" data-c="${k}" aria-pressed="${cat===k}">${v}</button>`).join('');
+  $('cats').innerHTML=SEKME.map(([k,v])=>`<button type="button" class="${cat===k?'on':''}" data-c="${k}" aria-pressed="${cat===k}">${sik(k)}<span>${v}</span></button>`).join('');
   const L=items.filter(i=>inS(i)&&grupOk(i)).sort((a,b)=>gizliMi(a.n)-gizliMi(b.n)||begenili(b.n)-begenili(a.n)||dl(a)-dl(b)||abc(a,b));
   $('now').innerHTML=L.map(i=>card(i)).join('')||'<p class="empty">Bu seçimde bu hafta ürün yok.</p>';nowMore();
 }
