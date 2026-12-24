@@ -1,6 +1,6 @@
 // Sayfa ve fotoğraflar telefonda saklanır; internet yokken de açılır.
 // Veri değiştiğinde SURUM'ü artırın.
-const SURUM = 'sezon-99';
+const SURUM = 'sezon-100';
 // Fotoğraflar sürümden bağımsız saklanır; güncellemede silinmez, internet yokken de görünür.
 const FOTO = 'pazaro-foto';
 const fotoMu = url => new URL(url).pathname.includes('/img/');
