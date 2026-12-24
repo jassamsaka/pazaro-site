@@ -962,6 +962,17 @@ h2{font-weight:800}
 .sekmeler button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ara input{border:0;box-shadow:var(--golge)}
 .sec{border-top:0;box-shadow:0 -1px 0 var(--line),0 -8px 24px -16px #0003}
+
+/* Ana sayfa toparlama (25 Aralık): tek büyük "tam zamanı" kartı vitrinle aynı işi yapıyordu, kaldırıldı; tezgâh küçük kutucuklar */
+#peak,#peakRest,#peakMore,#peakMore+details.grp{display:none!important}
+#ozet #now.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+@media(min-width:700px){#ozet #now.grid{grid-template-columns:repeat(6,1fr)}}
+#ozet #now .card{border-radius:14px;box-shadow:none;background:transparent}
+#ozet #now .card .ph{aspect-ratio:1;border-radius:14px;overflow:hidden}
+#ozet #now .card .tx{padding:5px 2px 0}
+#ozet #now .card b{font-size:12.5px;line-height:1.2;font-weight:700;white-space:normal;overflow:visible;text-overflow:clip;display:block}
+#ozet #now .card .tx>:not(b){font-size:11px;line-height:1.2}
+#ozet #now .add{width:28px;height:28px;font-size:15px;top:4px;right:4px}
 </style>
 </head>
 <body>
